@@ -45,6 +45,34 @@ jobs:
           name: StreamVault-Windows
           path: StreamVault-Windows.zip
 
+  build-macos:
+    name: Build macOS App (.app + .dmg Universal)
+    runs-on: macos-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run Node.js tests on macOS
+        run: npm test
+      - name: Build StreamVault.app & StreamVault-macOS.dmg
+        run: |
+          chmod +x macos/build-macos-app.sh start.command install-engines.command
+          bash macos/build-macos-app.sh
+      - name: Smoke-test server inside app bundle
+        run: |
+          node "StreamVault.app/Contents/Resources/app/server.js" &
+          SERVER_PID=$!
+          sleep 1
+          curl -sf http://127.0.0.1:3847/api/health
+          echo ""
+          kill $SERVER_PID || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StreamVault-macOS
+          path: StreamVault-macOS.dmg
+
   build-android:
     name: Build Android APK
     runs-on: ubuntu-latest
@@ -76,7 +104,7 @@ jobs:
   release:
     name: Publish GitHub Release
     runs-on: ubuntu-latest
-    needs: [ build-windows, build-android ]
+    needs: [ build-windows, build-macos, build-android ]
     if: startsWith(github.ref, 'refs/tags/v')
     steps:
       - uses: actions/download-artifact@v4
@@ -91,9 +119,11 @@ jobs:
             ## Téléchargements StreamVault ${{ github.ref_name }}
 
             - **Windows (PC)** : téléchargez **`StreamVault-Windows.zip`**, extrayez-le puis double-cliquez sur **`StreamVault.exe`** (prérequis : Node.js 20+).
-            - **Android (Téléphone & Tablette)** : téléchargez **`StreamVault-Android.apk`**, autorisez l'installation depuis cette source puis ouvrez **StreamVault**.
+            - **macOS (Apple Silicon M1–M4 & Intel)** : téléchargez **`StreamVault-macOS.dmg`**, glissez **`StreamVault.app`** dans **Applications**, puis ouvrez-le *(1re ouverture : clic droit → Ouvrir)* (prérequis : Node.js 20+).
+            - **Android (Téléphone & Tablette)** : téléchargez **`StreamVault-Android.apk`** (`yt-dlp` et `ffmpeg` déjà inclus dans l'APK).
 
-            *(Optionnel sur PC : lancez `install-engines.bat` pour activer `yt-dlp` et `ffmpeg` et débloquer YouTube + 1 000 autres plateformes en vidéo + audio fusionnés.)*
+            *(Optionnel sur PC / Mac : lancez `install-engines.bat` sur Windows ou `install-engines.command` / le menu de la barre macOS pour installer `yt-dlp` et `ffmpeg` et débloquer YouTube + 1 000 autres plateformes en vidéo + audio fusionnés.)*
           files: |
             artifacts/StreamVault-Windows/StreamVault-Windows.zip
+            artifacts/StreamVault-macOS/StreamVault-macOS.dmg
             artifacts/StreamVault-Android/StreamVault-Android.apk

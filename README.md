@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/thamgth/streamvault/releases/latest"><strong>⬇ Télécharger (Windows .exe &amp; Android .apk)</strong></a>
+  <a href="https://github.com/thamgth/streamvault/releases/latest"><strong>⬇ Télécharger (Windows .exe · macOS .dmg · Android .apk)</strong></a>
 </p>
 
 ---
@@ -18,6 +18,7 @@
 ## ✨ Fonctionnalités
 
 - **Application Windows native (`StreamVault.exe`)** : icône personnalisée, fenêtre dédiée sans barre de navigateur, icône dans la zone de notification (system tray) et arrêt propre.
+- **Application macOS universelle (`StreamVault.app` / `.dmg`)** : native **Apple Silicon (M1–M4) & Intel**, icône `.icns` Retina, barre de menus macOS, stockage dans `~/Library/Application Support/StreamVault` & `~/Downloads/StreamVault`, détection automatique Homebrew (`/opt/homebrew/bin` & `/usr/local/bin`).
 - **Application Android & Tablette (`StreamVault-Android.apk`)** : **moteurs `yt-dlp` et `ffmpeg` embarqués directement dans l’APK** (aucun PC requis !) + extraction HTML5/HLS/DASH, **4 onglets** (*Extracteur*, *Téléchargements*, *Historique*, *Moteurs*), filtres, fusion vidéo + audio sur toutes les résolutions, progression en direct + annulation, lecteur vidéo intégré (**Lire**) et enregistrement via `MediaStore` dans le dossier choisi.
 - **Choix du dossier de destination (« Enregistrer sous… »)** : barre dédiée dans l’onglet *Téléchargements* avec sélecteur natif **Parcourir…**, raccourcis (`StreamVault`, `Téléchargements`, `Vidéos`, `Bureau`) et mode optionnel **« Demander à chaque fois »**.
 - **Vidéo + Audio fusionnés automatiquement** : avec `yt-dlp` et `ffmpeg`, chaque résolution YouTube/DASH (4K, 2K, 1080p, 720p, 480p, 360p…) télécharge directement la vidéo **et** l’audio fusionnés en `.mp4` — plus un raccourci **MP3 haute qualité**.
@@ -34,6 +35,16 @@
 3. Assurez-vous que [Node.js LTS (20+)](https://nodejs.org/) est installé.
 4. Double-cliquez sur **`StreamVault.exe`** (ou `start.bat`).
 5. *(Optionnel)* Lancez **`install-engines.bat`** pour installer `yt-dlp` et `ffmpeg` via `winget` et débloquer 1 000+ plateformes vidéo.
+
+## 🍎 Installation — macOS (Apple Silicon M1–M4 & Intel)
+
+1. Téléchargez **`StreamVault-macOS.dmg`** depuis la [dernière Release GitHub](https://github.com/thamgth/streamvault/releases/latest).
+2. Ouvrez le `.dmg` et glissez **`StreamVault.app`** dans le dossier **Applications**.
+3. Assurez-vous que [Node.js LTS (20+)](https://nodejs.org/) est installé (ou `brew install node`).
+4. **Première ouverture** : faites **Clic droit → Ouvrir** sur `StreamVault.app` (ou exécutez `xattr -cr /Applications/StreamVault.app` dans Terminal si macOS affiche une alerte Gatekeeper pour une app open-source non notarisée).
+5. *(Optionnel)* Depuis l’icône **StreamVault** dans la barre de menus macOS, cliquez sur **« Installer yt-dlp & ffmpeg… »** (ou `brew install yt-dlp ffmpeg`) pour débloquer YouTube + 1 000 plateformes en vidéo + audio fusionnés.
+
+> Les vidéos sont enregistrées par défaut dans **`~/Downloads/StreamVault`** et les réglages dans **`~/Library/Application Support/StreamVault`** (modifiable à tout moment depuis l’onglet *Téléchargements* avec le sélecteur Finder natif).
 
 ### Lancer depuis les sources (Windows / macOS / Linux)
 

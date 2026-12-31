@@ -1,6 +1,6 @@
 {
   "name": "streamvault",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Extracteur et téléchargeur vidéo local (HTML5, HLS, DASH, yt-dlp optionnel)",
   "type": "module",
   "main": "server.js",

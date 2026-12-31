@@ -26,9 +26,15 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PUBLIC_DIR = path.join(__dirname, 'public');
-const DEFAULT_DOWNLOADS_DIR = path.join(__dirname, 'downloads');
-const DEFAULT_DATA_DIR = path.join(__dirname, 'data');
-const DEFAULT_BIN_DIR = path.join(__dirname, 'bin');
+const DEFAULT_DOWNLOADS_DIR = process.env.STREAMVAULT_DOWNLOADS_DIR
+  ? path.resolve(process.env.STREAMVAULT_DOWNLOADS_DIR)
+  : path.join(__dirname, 'downloads');
+const DEFAULT_DATA_DIR = process.env.STREAMVAULT_DATA_DIR
+  ? path.resolve(process.env.STREAMVAULT_DATA_DIR)
+  : path.join(__dirname, 'data');
+const DEFAULT_BIN_DIR = process.env.STREAMVAULT_BIN_DIR
+  ? path.resolve(process.env.STREAMVAULT_BIN_DIR)
+  : path.join(__dirname, 'bin');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -186,7 +192,7 @@ export async function createAppServer(options = {}) {
         const engines = await getEngines(force);
         return sendJson(res, 200, {
           name: 'StreamVault',
-          version: '1.2.0',
+          version: '1.4.0',
           port: expectedPort,
           downloadsDir: settingsStore.data.downloadsDir,
           binDir,

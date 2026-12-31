@@ -9,8 +9,11 @@ node_modules/
 
 # Build outputs (published via GitHub Releases)
 StreamVault.exe
+StreamVault.app/
 StreamVault-Windows.zip
+StreamVault-macOS.dmg
 StreamVault-Android.apk
+build-macos-tmp/
 android/.gradle/
 android/build/
 android/app/build/

@@ -662,8 +662,9 @@ function renderTracks() {
 
 function shortDirLabel(fullPath) {
   if (!fullPath) return './downloads';
+  const sep = fullPath.includes('\\') ? '\\' : '/';
   const parts = fullPath.replace(/[\\/]+$/, '').split(/[\\/]/);
-  return parts.length > 2 ? `…\\${parts.slice(-2).join('\\')}` : fullPath;
+  return parts.length > 2 ? `…${sep}${parts.slice(-2).join(sep)}` : fullPath;
 }
 
 function applySettingsState(settings) {
