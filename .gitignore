@@ -1,0 +1,22 @@
+# Runtime & user files
+downloads/
+data/
+bin/
+node_modules/
+*.part
+*.ytdl
+*.log
+
+# Build outputs (published via GitHub Releases)
+StreamVault.exe
+StreamVault-Windows.zip
+StreamVault-Android.apk
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini

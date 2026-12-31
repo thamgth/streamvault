@@ -1,0 +1,74 @@
+<p align="center">
+  <img src="assets/icon-1024.png" width="110" alt="StreamVault Logo" />
+</p>
+
+<h1 align="center">StreamVault</h1>
+
+<p align="center">
+  <strong>Presse à vidéos locale, moderne et open-source pour Windows, macOS, Linux &amp; Android.</strong><br/>
+  Collez l’URL d’un site web, d’une vidéo directe ou d’un flux HLS/DASH : récupérez les pistes vidéo + audio fusionnées et choisissez exactement où les enregistrer.
+</p>
+
+<p align="center">
+  <a href="https://github.com/thamgth/streamvault/releases/latest"><strong>⬇ Télécharger (Windows .exe &amp; Android .apk)</strong></a>
+</p>
+
+---
+
+## ✨ Fonctionnalités
+
+- **Application Windows native (`StreamVault.exe`)** : icône personnalisée, fenêtre dédiée sans barre de navigateur, icône dans la zone de notification (system tray) et arrêt propre.
+- **Application Android & Tablette (`StreamVault-Android.apk`)** : extraction native des pages HTML5 / OpenGraph / JSON-LD / HLS / DASH, intégration au menu *Partager*, téléchargement système via `DownloadManager` avec barre de notification.
+- **Choix du dossier de destination (« Enregistrer sous… »)** : barre dédiée dans l’onglet *Téléchargements* avec sélecteur natif **Parcourir…**, raccourcis (`StreamVault`, `Téléchargements`, `Vidéos`, `Bureau`) et mode optionnel **« Demander à chaque fois »**.
+- **Vidéo + Audio fusionnés automatiquement** : avec `yt-dlp` et `ffmpeg`, chaque résolution YouTube/DASH (4K, 2K, 1080p, 720p, 480p, 360p…) télécharge directement la vidéo **et** l’audio fusionnés en `.mp4` — plus un raccourci **MP3 haute qualité**.
+- **Annulation fiable** : arrêt immédiat de l’arbre complet de processus (`yt-dlp` + `ffmpeg`) et nettoyage des fichiers partiels.
+- **Interface moderne chaleureuse** : design éditorial crème/espresso inspiré de *Ciao Kombucha* (+ mode sombre **Espresso**).
+- **100 % local & sans dépendance npm** : fonctionne directement avec Node.js 20+, écoute uniquement sur `127.0.0.1`, protection SSRF/CSRF/CSP.
+
+---
+
+## 🖥 Installation — Windows
+
+1. Téléchargez **`StreamVault-Windows.zip`** depuis la [dernière Release GitHub](https://github.com/thamgth/streamvault/releases/latest) (ou clonez ce dépôt).
+2. Extrayez l’archive dans le dossier de votre choix.
+3. Assurez-vous que [Node.js LTS (20+)](https://nodejs.org/) est installé.
+4. Double-cliquez sur **`StreamVault.exe`** (ou `start.bat`).
+5. *(Optionnel)* Lancez **`install-engines.bat`** pour installer `yt-dlp` et `ffmpeg` via `winget` et débloquer 1 000+ plateformes vidéo.
+
+### Lancer depuis les sources (Windows / macOS / Linux)
+
+```bash
+git clone https://github.com/thamgth/streamvault.git
+cd streamvault
+node server.js --open
+```
+
+---
+
+## 📱 Installation — Android (Téléphone & Tablette)
+
+1. Téléchargez **`StreamVault-Android.apk`** depuis la [dernière Release GitHub](https://github.com/thamgth/streamvault/releases/latest).
+2. Ouvrez le fichier `.apk` sur votre téléphone ou tablette Android et autorisez l’installation depuis cette source.
+3. Collez un lien dans **StreamVault**, ou utilisez le bouton **Partager → StreamVault** depuis Chrome, Firefox ou Samsung Internet.
+
+*(Le projet Android complet se trouve dans le dossier `android/` et l’APK est compilé automatiquement via GitHub Actions.)*
+
+---
+
+## 🛡 Sécurité & Respect des protections
+
+- Le serveur local écoute **uniquement sur `127.0.0.1`**.
+- Protections intégrées : validation SSRF (blocage des IP locales/privées et redirections), vérification `Host`/`Origin`, jeton CSRF, en-têtes CSP stricts, zéro `shell: true`.
+- **Aucune contournement DRM** : StreamVault ne contourne pas Widevine, PlayReady, FairPlay, ClearKey, les flux chiffrés, les paywalls, les comptes privés ni les CAPTCHAs/anti-bots.
+
+---
+
+## 🧪 Tests
+
+```bash
+npm test
+```
+
+## Licence
+
+MIT

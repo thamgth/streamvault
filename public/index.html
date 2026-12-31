@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="streamvault-token" content="__STREAMVAULT_TOKEN__" />
+  <title>StreamVault — Extracteur &amp; Téléchargeur Vidéo Local</title>
+  <link rel="icon" type="image/png" href="/icon-128.png" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="ambient-layer" aria-hidden="true">
+    <span class="orb orb-mango"></span>
+    <span class="orb orb-berry"></span>
+    <span class="orb orb-matcha"></span>
+  </div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="/icon-128.png" alt="" class="brand-logo" width="38" height="38" />
+        <div class="brand-text">
+          <span class="brand-name">streamvault</span>
+          <span class="brand-tag">presse à vidéos locale</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Navigation principale">
+        <button class="nav-tab active" data-tab="extractor" role="tab" aria-selected="true">
+          <span>Extracteur</span>
+        </button>
+        <button class="nav-tab" data-tab="downloads" role="tab" aria-selected="false">
+          <span>Téléchargements</span>
+          <span class="tab-badge" id="active-badge" hidden>0</span>
+        </button>
+        <button class="nav-tab" data-tab="history" role="tab" aria-selected="false">
+          <span>Historique</span>
+        </button>
+        <button class="nav-tab" data-tab="tools" role="tab" aria-selected="false">
+          <span>Moteurs &amp; Aide</span>
+        </button>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="engine-pills" id="engine-pills">
+          <span class="pill pill-ok" title="Extraction HTML5, HLS et DASH prête">
+            <span class="dot"></span>Natif
+          </span>
+          <span class="pill pill-muted" id="pill-ytdlp" title="Moteur optionnel yt-dlp">
+            <span class="dot"></span>yt-dlp
+          </span>
+          <span class="pill pill-muted" id="pill-ffmpeg" title="Moteur optionnel ffmpeg">
+            <span class="dot"></span>ffmpeg
+          </span>
+        </div>
+        <button class="icon-btn" id="theme-toggle" type="button" title="Basculer thème Crème / Espresso" aria-label="Changer de thème">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-17.07 7.07 1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- EXTRACTOR VIEW -->
+      <section id="view-extractor" class="view active" aria-label="Extracteur vidéo">
+        <div class="hero-card">
+          <div class="hero-kicker">
+            <span class="kicker-dot"></span>
+            100% local · rapide · sans pub
+          </div>
+          <h1 class="hero-title">
+            Collez un lien,<br />
+            <span class="title-highlight">récupérez la vidéo.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Page web, fichier direct (<code>.mp4</code>, <code>.webm</code>), flux (<code>.m3u8</code>, <code>.mpd</code>) ou YouTube &amp; plateformes publiques : toutes les pistes vidéo et audio fusionnées, prêtes à télécharger.
+          </p>
+
+          <form id="analyze-form" class="url-form" novalidate>
+            <div class="url-input-wrap">
+              <svg class="url-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              <input
+                type="url"
+                id="url-input"
+                name="url"
+                placeholder="https://youtube.com/watch?v=... ou n'importe quelle page web"
+                autocomplete="off"
+                spellcheck="false"
+                required
+              />
+              <button type="button" class="input-action-btn" id="clear-btn" title="Effacer" hidden>×</button>
+              <button type="button" class="input-action-btn paste-btn" id="paste-btn" title="Coller depuis le presse-papiers">Coller</button>
+            </div>
+            <button type="submit" class="btn btn-primary btn-hero" id="analyze-btn">
+              <span class="btn-label">Analyser</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+              <span class="spinner" hidden aria-hidden="true"></span>
+            </button>
+          </form>
+
+          <div class="form-options-row">
+            <div class="mode-group" role="group" aria-label="Mode d’analyse">
+              <button type="button" class="mode-chip active" data-mode="auto">Auto</button>
+              <button type="button" class="mode-chip" data-mode="direct">HTML / Flux direct</button>
+              <button type="button" class="mode-chip" data-mode="ytdlp">yt-dlp</button>
+            </div>
+            <div class="options-right">
+              <button type="button" class="dest-pill-btn" id="extractor-dest-btn" title="Choisir le dossier de téléchargement">
+                <span>Dossier :</span>
+                <strong id="extractor-dest-label">./downloads</strong>
+              </button>
+              <button type="button" class="link-btn" id="advanced-toggle">Options avancées</button>
+            </div>
+          </div>
+
+          <div class="advanced-drawer" id="advanced-drawer" hidden>
+            <label class="field-label" for="referer-input">
+              En-tête Referer (optionnel)
+              <span class="field-hint">Utile si un site vérifie l’origine de la vidéo.</span>
+            </label>
+            <input type="url" id="referer-input" placeholder="https://site-origine.com/" autocomplete="off" spellcheck="false" />
+          </div>
+
+          <div class="flavor-strip" aria-label="Formats pris en charge">
+            <span class="flavor-tag tag-mango">YouTube &amp; 1000+ sites</span>
+            <span class="flavor-tag tag-matcha">Vidéo + Audio fusionnés</span>
+            <span class="flavor-tag tag-berry">MP3 / Audio seul</span>
+            <span class="flavor-tag tag-aqua">HLS &amp; DASH natifs</span>
+            <span class="flavor-tag tag-oat">HTML5 &amp; Sous-titres</span>
+          </div>
+        </div>
+
+        <!-- Inline feedback error -->
+        <div id="analyze-error" class="alert alert-error" hidden></div>
+
+        <!-- Loading skeleton -->
+        <div id="analyze-loading" class="loading-card" hidden>
+          <div class="loading-bar"></div>
+          <p class="loading-text">Infusion en cours — recherche des pistes vidéo et audio…</p>
+        </div>
+
+        <!-- Results container -->
+        <div id="results-section" class="results-section" hidden>
+          <div class="summary-card" id="summary-card">
+            <div class="summary-thumb-wrap" id="summary-thumb-wrap">
+              <img id="summary-thumb" class="summary-thumb" alt="Aperçu vidéo" hidden />
+              <div id="summary-thumb-fallback" class="summary-thumb-fallback">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </div>
+            </div>
+            <div class="summary-meta">
+              <div class="summary-badges" id="summary-badges"></div>
+              <h2 class="summary-title" id="summary-title"></h2>
+              <p class="summary-desc" id="summary-desc" hidden></p>
+              <a class="summary-url" id="summary-url" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+            <div class="summary-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="quick-best-btn" hidden>Télécharger la meilleure</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="rescan-btn">Re-analyser</button>
+            </div>
+          </div>
+
+          <div id="warnings-container" class="warnings-container"></div>
+
+          <div class="tracks-toolbar">
+            <div class="filter-tabs" id="filter-tabs">
+              <button type="button" class="filter-chip active" data-filter="all">Toutes</button>
+              <button type="button" class="filter-chip" data-filter="muxed">Vidéo + Audio</button>
+              <button type="button" class="filter-chip" data-filter="audio">Audio</button>
+              <button type="button" class="filter-chip" data-filter="video">Vidéo brute</button>
+              <button type="button" class="filter-chip" data-filter="stream">Flux</button>
+              <button type="button" class="filter-chip" data-filter="subtitle">Sous-titres</button>
+            </div>
+            <div class="toolbar-right">
+              <input type="search" id="track-search" class="track-search" placeholder="Filtrer (1080p, mp3…)" />
+              <select id="track-sort" class="track-sort" aria-label="Trier les pistes">
+                <option value="quality">Meilleure qualité</option>
+                <option value="size">Taille estimée</option>
+                <option value="format">Format</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="tracks-list" class="tracks-list"></div>
+
+          <div id="embeds-card" class="embeds-card" hidden>
+            <h3>Lecteurs intégrés détectés</h3>
+            <p class="muted-text">Ces vidéos sont intégrées depuis des plateformes externes. Cliquez pour les analyser directement.</p>
+            <div id="embeds-list" class="embeds-list"></div>
+          </div>
+
+          <div id="empty-tracks" class="empty-state" hidden>
+            <h3>Aucune piste vidéo directe trouvée</h3>
+            <p>
+              Certains sites chargent les vidéos dynamiquement via JavaScript ou protègent leur contenu.
+              Vérifiez que <strong>yt-dlp</strong> est bien actif (onglet <em>Moteurs &amp; Aide</em>) ou collez l’URL directe du fichier <code>.mp4</code> / <code>.m3u8</code> depuis l’onglet Réseau (F12).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- DOWNLOADS VIEW -->
+      <section id="view-downloads" class="view" hidden aria-label="Téléchargements">
+        <div class="section-header">
+          <div>
+            <h2>Téléchargements &amp; Destination</h2>
+            <p class="muted-text" id="downloads-dir-label">Dossier local : ./downloads/</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="open-folder-btn">Ouvrir le dossier</button>
+          </div>
+        </div>
+
+        <!-- Photoshop-style Destination Picker Card -->
+        <div class="destination-card">
+          <div class="dest-header">
+            <div>
+              <h3>Dossier de téléchargement (Enregistrer dans…)</h3>
+              <p class="muted-text">Choisissez exactement où vos vidéos et musiques sont enregistrées sur ce PC.</p>
+            </div>
+            <label class="toggle-switch" title="Demander le nom et le dossier à chaque téléchargement">
+              <input type="checkbox" id="ask-before-download" />
+              <span class="toggle-track"></span>
+              <span class="toggle-text">Demander à chaque fois</span>
+            </label>
+          </div>
+
+          <div class="dest-row">
+            <input type="text" id="dest-path-input" class="dest-input mono" placeholder="C:\Users\...\Videos" spellcheck="false" />
+            <button type="button" class="btn btn-primary btn-sm" id="dest-browse-btn">Parcourir…</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="dest-save-btn">Appliquer</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="dest-reset-btn">Défaut</button>
+          </div>
+
+          <div class="dest-presets" id="dest-presets"></div>
+        </div>
+
+        <div id="downloads-list" class="downloads-list"></div>
+        <div id="downloads-empty" class="empty-state">
+          <h3>Rien en cours pour l’instant</h3>
+          <p>Analysez une URL dans <strong>Extracteur</strong> puis lancez un téléchargement pour suivre sa progression en direct ici.</p>
+        </div>
+      </section>
+
+      <!-- HISTORY VIEW -->
+      <section id="view-history" class="view" hidden aria-label="Historique">
+        <div class="section-header">
+          <div>
+            <h2>Historique local</h2>
+            <p class="muted-text">Conservé uniquement dans votre navigateur sur ce PC.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="clear-history-btn">Vider l’historique</button>
+        </div>
+        <div id="history-list" class="history-list"></div>
+        <div id="history-empty" class="empty-state">
+          <h3>Historique vide</h3>
+          <p>Vos pages analysées apparaîtront ici pour pouvoir les relancer en un clic.</p>
+        </div>
+      </section>
+
+      <!-- TOOLS & HELP VIEW -->
+      <section id="view-tools" class="view" hidden aria-label="Moteurs et aide">
+        <div class="section-header">
+          <div>
+            <h2>Moteurs, Bookmarklet &amp; Aide</h2>
+            <p class="muted-text">Vérifiez les moteurs disponibles et gardez votre installation aux petits oignons.</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="refresh-engines-btn">Re-vérifier</button>
+        </div>
+
+        <div class="tools-grid">
+          <div class="info-card">
+            <h3>État des moteurs</h3>
+            <div class="engine-table" id="engine-table"></div>
+            <div class="note-box">
+              <strong>Moteurs optionnels (yt-dlp &amp; ffmpeg) :</strong><br />
+              Lancez <code>install-engines.bat</code> dans le dossier de l’application (ou déposez <code>yt-dlp.exe</code> et <code>ffmpeg.exe</code> dans <code>./bin/</code>), puis cliquez sur <em>Re-vérifier</em>.
+            </div>
+          </div>
+
+          <div class="info-card">
+            <h3>Bookmarklet rapide</h3>
+            <p class="muted-text">
+              Glissez ce bouton dans votre barre de favoris Chrome, Edge ou Firefox pour envoyer n’importe quelle page vers StreamVault en un clic.
+            </p>
+            <div class="bookmarklet-box">
+              <a id="bookmarklet-link" class="btn btn-primary btn-sm" href="#">Inspecter dans StreamVault</a>
+              <button type="button" class="btn btn-secondary btn-sm" id="copy-bookmarklet-btn">Copier le code</button>
+            </div>
+          </div>
+
+          <div class="info-card full-span">
+            <h3>Fonctionnement &amp; Respect des protections</h3>
+            <ul class="clean-list">
+              <li><strong>100% local &amp; privé :</strong> le serveur tourne uniquement sur <code>127.0.0.1</code> et vos vidéos arrivent directement dans votre dossier local.</li>
+              <li><strong>Fusion automatique :</strong> sur YouTube et les plateformes DASH, chaque qualité (4K, 1440p, 1080p, 720p, 480p, 360p…) télécharge automatiquement la <strong>vidéo + l’audio fusionnés</strong> en <code>.mp4</code> grâce à <code>ffmpeg</code>.</li>
+              <li><strong>Respect des protections :</strong> StreamVault <strong>ne contourne pas</strong> les DRM (Widevine, PlayReady, FairPlay, ClearKey), les flux chiffrés, les paywalls, les comptes privés ni les CAPTCHAs/anti-bots.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span><strong>streamvault</strong> v1.2 · local (127.0.0.1)</span>
+      <span>Utilisation réservée aux contenus publics et autorisés.</span>
+    </footer>
+  </div>
+
+  <!-- Preview Modal -->
+  <div class="modal-backdrop" id="preview-modal" hidden role="dialog" aria-modal="true" aria-labelledby="preview-title">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3 id="preview-title">Aperçu vidéo</h3>
+        <button type="button" class="icon-btn" data-close-modal="preview-modal" aria-label="Fermer">×</button>
+      </div>
+      <div class="modal-body">
+        <video id="preview-video" controls playsinline preload="metadata" class="preview-player"></video>
+        <p class="muted-text preview-note" id="preview-note"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLI Command Modal -->
+  <div class="modal-backdrop" id="cli-modal" hidden role="dialog" aria-modal="true" aria-labelledby="cli-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="cli-title">Commandes de téléchargement</h3>
+        <button type="button" class="icon-btn" data-close-modal="cli-modal" aria-label="Fermer">×</button>
+      </div>
+      <div class="modal-body" id="cli-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Save As Modal (Photoshop-style destination dialog) -->
+  <div class="modal-backdrop" id="saveas-modal" hidden role="dialog" aria-modal="true" aria-labelledby="saveas-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="saveas-title">Enregistrer sous…</h3>
+        <button type="button" class="icon-btn" data-close-modal="saveas-modal" aria-label="Fermer">×</button>
+      </div>
+      <form class="modal-body" id="saveas-form">
+        <div>
+          <label class="field-label" for="saveas-filename">Nom du fichier</label>
+          <input type="text" id="saveas-filename" class="dest-input" required spellcheck="false" />
+        </div>
+        <div>
+          <label class="field-label" for="saveas-dir">Dossier de destination</label>
+          <div class="dest-row">
+            <input type="text" id="saveas-dir" class="dest-input mono" required spellcheck="false" />
+            <button type="button" class="btn btn-secondary btn-sm" id="saveas-browse-btn">Parcourir…</button>
+          </div>
+          <div class="dest-presets" id="saveas-presets"></div>
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="saveas-remember" checked />
+          <span>Utiliser ce dossier par défaut pour les prochains téléchargements</span>
+        </label>
+        <div class="modal-footer-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal="saveas-modal">Annuler</button>
+          <button type="submit" class="btn btn-primary btn-sm">Télécharger ici</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

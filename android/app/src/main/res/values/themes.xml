@@ -1,0 +1,12 @@
+<resources>
+    <style name="Theme.StreamVault" parent="Theme.Material3.Light.NoActionBar">
+        <item name="android:colorBackground">@color/sv_cream</item>
+        <item name="android:statusBarColor">@color/sv_cream</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/sv_cream</item>
+        <item name="colorPrimary">@color/sv_mango</item>
+        <item name="colorOnPrimary">@color/sv_espresso</item>
+        <item name="colorSurface">@color/sv_card</item>
+        <item name="colorOnSurface">@color/sv_espresso</item>
+    </style>
+</resources>

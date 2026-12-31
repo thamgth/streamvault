@@ -1,0 +1,15 @@
+<resources>
+    <color name="sv_cream">#FCF6EC</color>
+    <color name="sv_card">#FFFDF8</color>
+    <color name="sv_oat">#F3EBDC</color>
+    <color name="sv_espresso">#2F2521</color>
+    <color name="sv_cocoa">#6F5E56</color>
+    <color name="sv_mango">#FFB224</color>
+    <color name="sv_mango_soft">#FFF0CC</color>
+    <color name="sv_matcha">#2D9A62</color>
+    <color name="sv_matcha_soft">#DCF5E7</color>
+    <color name="sv_berry">#F05270</color>
+    <color name="sv_berry_soft">#FFE3E9</color>
+    <color name="sv_cassis">#5A52D5</color>
+    <color name="sv_aqua">#178FA6</color>
+</resources>
