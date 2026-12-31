@@ -18,7 +18,7 @@
 ## ✨ Fonctionnalités
 
 - **Application Windows native (`StreamVault.exe`)** : icône personnalisée, fenêtre dédiée sans barre de navigateur, icône dans la zone de notification (system tray) et arrêt propre.
-- **Application Android & Tablette (`StreamVault-Android.apk`)** : extraction native des pages HTML5 / OpenGraph / JSON-LD / HLS / DASH, intégration au menu *Partager*, téléchargement système via `DownloadManager` avec barre de notification.
+- **Application Android & Tablette (`StreamVault-Android.apk`)** : **moteurs `yt-dlp` et `ffmpeg` embarqués directement dans l’APK** (aucun PC requis !) + extraction HTML5/HLS/DASH, **4 onglets** (*Extracteur*, *Téléchargements*, *Historique*, *Moteurs*), filtres, fusion vidéo + audio sur toutes les résolutions, progression en direct + annulation, lecteur vidéo intégré (**Lire**) et enregistrement via `MediaStore` dans le dossier choisi.
 - **Choix du dossier de destination (« Enregistrer sous… »)** : barre dédiée dans l’onglet *Téléchargements* avec sélecteur natif **Parcourir…**, raccourcis (`StreamVault`, `Téléchargements`, `Vidéos`, `Bureau`) et mode optionnel **« Demander à chaque fois »**.
 - **Vidéo + Audio fusionnés automatiquement** : avec `yt-dlp` et `ffmpeg`, chaque résolution YouTube/DASH (4K, 2K, 1080p, 720p, 480p, 360p…) télécharge directement la vidéo **et** l’audio fusionnés en `.mp4` — plus un raccourci **MP3 haute qualité**.
 - **Annulation fiable** : arrêt immédiat de l’arbre complet de processus (`yt-dlp` + `ffmpeg`) et nettoyage des fichiers partiels.
